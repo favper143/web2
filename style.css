@@ -8,3 +8,26 @@
   z-index: 10;
   position: relative;
 }
+
+
+.reading-nav {
+  transition: transform 0.3s ease-in-out;
+}
+
+
+.nav-hide-top {
+  transform: translateY(-100%);
+}
+
+
+.nav-hide-bottom {
+  transform: translateY(100%);
+}
+
+.comic-area {
+  background-color: #ffffff;
+  min-height: 100vh;
+  cursor: pointer; 
+  padding-top: 60px; 
+  padding-bottom: 60px;
+}

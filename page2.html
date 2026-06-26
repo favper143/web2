@@ -1,13 +1,156 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+  <link rel="stylesheet" href="style.css">
+
+  <title>Hello, world!</title>
 </head>
+
 <body>
-    <div>
-        <h1>Page 2</h1>
+
+
+  <!-- <nav id="topBar" class="navbar navbar-dark bg-dark fixed-top border-bottom reading-nav shadow-sm">
+    <div class="container-fluid justify-content-center position-relative align-items-center" style="height: 56px;">
+
+      <a href="index.html" class="position-absolute start-0 ms-3 fw-bold text-danger text-decoration-none fs-5">
+        Savakato
+      </a>
+
+      <span class="mb-0 h6 fs-6 text-light">ตอนที่ 1</span>
+
+      <div class="position-absolute end-0 me-3">
+        <a href="index.html" class="text-secondary me-3 fs-5"><i class="bi bi-house"></i></a>
+        <a href="#" class="text-secondary fs-5"><i class="bi bi-three-dots-vertical"></i></a>
+      </div>
+
     </div>
+  </nav> -->
+
+  <nav id="topBar" class="navbar navbar-light bg-dark fixed-top border-bottom reading-nav shadow-sm">
+    <div class="container-fluid justify-content-center position-relative align-items-center" style="height: 56px;">
+
+      <a href="index.html" class="position-absolute start-0 ms-3 fw-bold text-danger text-decoration-none fs-5">
+        Savakato
+      </a>
+
+      <span class="mb-0 h6 fs-6 text-light">ตอนที่ 1</span>
+
+      <div class="position-absolute end-0 me-3 dropdown">
+        
+        <a href="#" class="text-light text-secondary text-decoration-none fs-6 dropdown-toggle" id="chapterDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+          <i class="bi bi-list-ul me-1"></i>เลือกตอน
+        </a>
+        
+        <ul class="bg-dark dropdown-menu dropdown-menu-end shadow border-0 mt-2" aria-labelledby="chapterDropdown">
+          
+          <li><a class="text-light dropdown-item active" href="#">ตอนที่ 1</a></li>
+          <li><a class="text-light dropdown-item" href="#">ตอนที่ 2</a></li>
+          <li><a class="text-light dropdown-item" href="#">ตอนที่ 3</a></li>
+          
+          <li><hr class="dropdown-divider"></li>
+          
+          <li><a class="dropdown-item text-center text-primary" href="index.html">ดูตอนทั้งหมด</a></li>
+          
+        </ul>
+
+      </div>
+
+    </div>
+  </nav>
+
+  <div id="comicContainer" class="comic-area w-100 text-center">
+
+    <div class="container px-0">
+      <div class="row justify-content-center mx-0">
+        <div class="col-12 col-md-8 col-lg-6 px-0">
+
+          <img src="toon1.jfif" class="img-fluid w-100 d-block mb-0" alt="หน้า 1">
+          <img src="toon2.jpg" class="img-fluid w-100 d-block mb-0" alt="หน้า 2">
+          <img src="toon3.jpg" class="img-fluid w-100 d-block mb-0" alt="หน้า 3">
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="bottomBar" class="fixed-bottom bg-dark border-top reading-nav py-2 shadow-sm">
+    <div class="container d-flex justify-content-between align-items-center">
+
+      <span class="small">
+        <a href="#" class="text-secondary text-decoration-none me-3 text-light"><i class="bi bi-chevron-left"></i>
+          ก่อนหน้า</a>
+      </span>
+      <span class="text-secondary small"><i class="bi bi-chat-dots"></i> 11</span>
+
+      <span class="small">
+        <a href="#" class="text-secondary text-decoration-none text-light">ถัดไป <i class="bi bi-chevron-right"></i></a>
+      </span>
+
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      let lastScrollTop = 0;
+      const topBar = document.getElementById("topBar");
+      const bottomBar = document.getElementById("bottomBar");
+      const comicContainer = document.getElementById("comicContainer");
+
+      let isHidden = false;
+      function toggleNavbars(forceHide) {
+        if (forceHide === true) {
+          isHidden = true;
+        } else if (forceHide === false) {
+          isHidden = false;
+        } else {
+          isHidden = !isHidden;
+        }
+
+        if (isHidden) {
+          topBar.classList.add("nav-hide-top");
+          bottomBar.classList.add("nav-hide-bottom");
+        } else {
+          topBar.classList.remove("nav-hide-top");
+          bottomBar.classList.remove("nav-hide-bottom");
+        }
+      }
+
+
+      comicContainer.addEventListener("click", function () {
+        toggleNavbars(); // สลับสถานะเมนู
+      });
+
+
+      window.addEventListener("scroll", function () {
+        let currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+
+        if (currentScroll > lastScrollTop) {
+
+          toggleNavbars(true);
+        } else {
+
+          toggleNavbars(false);
+        }
+
+
+        lastScrollTop = currentScroll <= 0 ? 0 : currentScroll;
+      });
+
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+    crossorigin="anonymous"></script>
+
 </body>
+
 </html>
